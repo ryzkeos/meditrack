@@ -81,8 +81,8 @@
 @keyframes slide_in_left { from { opacity: 0; transform: translateX(-2rem); } to { opacity: 1; transform: none; } }
 @media (max-width: 40rem) { .slide { padding: var(--space_16); min-height: 0; } .slide_large { padding: var(--space_16); } }
 
-.chain { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_12) 0; margin: 0; padding: var(--space_16); list-style: none; border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); background: var(--surface); }
-.chain_item { display: flex; align-items: center; min-width: 0; }
+.chain { display: flex; flex-wrap: nowrap; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; gap: 0; margin: 0; padding: var(--space_16); list-style: none; border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); background: var(--surface); }
+.chain_item { display: flex; flex: none; align-items: center; }
 .chain_link { position: relative; width: 1.75rem; height: 0.125rem; flex: none; background: var(--border_strong); }
 .chain_link::before, .chain_link::after { content: ''; position: absolute; top: 50%; width: 0.4rem; height: 0.4rem; border: solid var(--border_strong); border-width: 0.125rem 0.125rem 0 0; }
 .chain_link::before { left: 0; transform: translateY(-50%) rotate(-135deg); }
@@ -96,7 +96,6 @@
 .chain_pointers { display: flex; flex-wrap: wrap; gap: var(--space_4); min-height: 1rem; }
 .chain_pointers em { padding: 0 var(--space_8); border-radius: var(--radius_pill); border: var(--border_width) solid var(--border_strong); color: var(--muted); font-size: 0.6875rem; font-style: normal; font-weight: 700; line-height: 1.25rem; }
 .chain_pointers em[data-flag] { border-color: var(--warning); color: var(--warning); }
-.chain_null { padding: var(--space_8) var(--space_12); border: var(--border_width) dashed var(--border_strong); border-radius: var(--radius_md); color: var(--muted); font-size: var(--text_caption); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .chain_empty { padding: var(--space_16); border: var(--border_width) dashed var(--border_strong); border-radius: var(--radius_lg); color: var(--muted); text-align: center; }
 
 .deck_toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space_16); padding: var(--space_12) var(--space_16); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); background: var(--surface); }

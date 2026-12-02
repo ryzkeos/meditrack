@@ -238,7 +238,7 @@ export function Workspace() {
     <>
       <PageHead
         title="Medication Presentation"
-        subtitle={<><span>Browse medicines category by category, one linked slide at a time.</span><Tag tone={is_admin ? 'accent' : 'neutral'} icon={is_admin ? 'shield' : 'eye'}>{user ? (is_admin ? 'Admin: Can Edit' : `${ROLE_LABELS[user.role]}: View Only`) : ''}</Tag></>}
+        subtitle={<><span>Browse medicines category by category, one linked slide at a time.</span>{user && !is_admin ? <Tag tone="neutral" icon="eye">{`${ROLE_LABELS[user.role]}: View Only`}</Tag> : null}</>}
       />
       <div className="workspace">
         <CategorySidebar

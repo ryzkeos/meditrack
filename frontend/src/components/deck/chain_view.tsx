@@ -25,10 +25,6 @@ export function ChainView({ items, active_key, state_of, on_select, label }: Pro
           </li>
         );
       })}
-      <li className="chain_item chain_item_end" aria-hidden="true">
-        <span className="chain_link" />
-        <span className="chain_null">Null</span>
-      </li>
     </ol>
   );
 }
