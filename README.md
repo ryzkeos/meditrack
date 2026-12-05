@@ -19,7 +19,7 @@ Every account has a profile with a photo, name, email, phone, short bio and pass
 5. Admins use the buttons under the chain: Edit changes the selected slide, Add inserts a new slide after it, Del removes it, and Save writes the chain to the database. Unsaved nodes are marked New or Edited, and Discard restores the saved chain.
 6. If another admin saved first, a banner asks you to reload the latest chain before you try again.
 
-Setup steps are in INSTALLATION.md.
+Setup steps are in docs/INSTALLATION.md.
 
 ## Credits
 
