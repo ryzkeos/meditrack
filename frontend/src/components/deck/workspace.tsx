@@ -6,13 +6,10 @@ import { Button } from '@/components/common/button';
 import { EmptyState } from '@/components/common/empty_state';
 import { ErrorState } from '@/components/common/error_state';
 import { IconButton } from '@/components/common/icon_button';
-import { PageHead } from '@/components/common/page_head';
 import { Skeleton } from '@/components/common/skeleton';
-import { Tag } from '@/components/common/tag';
 import { LinkedList } from '@/lib/linked_list';
 import { api, ApiRequestError } from '@/services/api';
 import { use_async } from '@/shared/hooks/use_async';
-import { ROLE_LABELS } from '@/shared/utils/role';
 import { use_auth } from '@/state/auth_context';
 import { use_confirm } from '@/state/confirm_context';
 import { use_toast } from '@/state/toast_context';
@@ -20,7 +17,8 @@ import type { CategoryDetail, CategorySummary } from '@/types/api';
 import { CategoryDialog } from './category_dialog';
 import { CategorySidebar } from './category_sidebar';
 import { ChainView } from './chain_view';
-import { empty_draft, MAX_SLIDES, new_key, same_slide, to_draft, to_payload, type DraftSlide } from './deck_types';
+import { empty_draft, MAX_SLIDES, same_slide, to_draft, to_payload, type DraftSlide } from './deck_types';
+import { HomeHero, type Overview } from './home_hero';
 import { Presenter } from './presenter';
 import { SlideDialog } from './slide_dialog';
 import { SlideStage } from './slide_stage';
@@ -33,6 +31,7 @@ export function Workspace() {
 
   const [search, set_search] = useState('');
   const categories = use_async((signal) => api.get<CategorySummary[]>('/categories', { search }, signal), [search]);
+  const [overview, set_overview] = useState<Overview>(null);
   const [category_id, set_category_id] = useState<number | null>(null);
   const [draft, set_draft] = useState<DraftSlide[] | null>(null);
   const [active_key, set_active_key] = useState<string | null>(null);
@@ -50,6 +49,11 @@ export function Workspace() {
   const server_items = useMemo(() => (deck ? deck.slides.map(to_draft) : []), [deck]);
   const items = draft ?? server_items;
   const dirty = draft !== null && (draft.length !== server_items.length || draft.some((slide, index) => slide.key !== server_items[index].key || !same_slide(slide, server_items[index])));
+
+  useEffect(() => {
+    if (search || !categories.data) return;
+    set_overview({ categories: categories.data.length, slides: categories.data.reduce((sum, category) => sum + category.slide_count, 0) });
+  }, [categories.data]);
 
   useEffect(() => {
     const list = categories.data;
@@ -236,10 +240,7 @@ export function Workspace() {
 
   return (
     <>
-      <PageHead
-        title="Medication Presentation"
-        subtitle={<><span>Browse medicines category by category, one linked slide at a time.</span>{user && !is_admin ? <Tag tone="neutral" icon="eye">{`${ROLE_LABELS[user.role]}: View Only`}</Tag> : null}</>}
-      />
+      {user ? <HomeHero name={user.display_name} role={user.role} overview={overview} /> : null}
       <div className="workspace">
         <CategorySidebar
           state={categories}
@@ -267,7 +268,7 @@ export function Workspace() {
                   <h2>{deck.name}</h2>
                   <p>{deck.description || `${total} ${total === 1 ? 'slide' : 'slides'} in this chain.`}</p>
                 </div>
-                <Button variant="secondary" icon="play" short_label="Present" disabled={!total} onClick={() => set_presenting(true)}>Present Slides</Button>
+                <Button variant="primary" icon="play" short_label="Present" disabled={!total} onClick={() => set_presenting(true)}>Present Slides</Button>
               </div>
               {conflict ? <Banner tone="warning" action={<Button variant="text" icon="refresh" onClick={reload_latest}>Reload Latest</Button>}>Someone else saved this presentation first. Reload it to see their changes, then redo yours.</Banner> : null}
               {save_error ? <Banner tone="error">{save_error}</Banner> : null}
@@ -286,6 +287,7 @@ export function Workspace() {
                   </>
                 ) : null}
               </div>
+              {total ? <p className="ppt_hint"><kbd>←</kbd><kbd>→</kbd><span>Move between slides</span></p> : null}
               <ChainView items={items} active_key={active_key} state_of={state_of} on_select={(key) => { const next = items.findIndex((slide) => slide.key === key); set_direction(next > index ? 1 : -1); set_active_key(key); }} label={`${deck.name} linked slides`} />
               {is_admin ? (
                 <div className="deck_toolbar" role="toolbar" aria-label="Edit presentation">
@@ -293,7 +295,7 @@ export function Workspace() {
                     <Button icon="edit" disabled={!current || saving} onClick={() => current && set_dialog({ slide: current })}>Edit</Button>
                     <Button icon="plus" disabled={saving} onClick={open_add}>Add</Button>
                     <Button variant="primary" icon="check" loading={saving} disabled={!dirty} disabled_reason="Nothing to save yet" onClick={save}>Save</Button>
-                    <Button variant="danger" icon="trash" disabled={!current || saving} onClick={remove_current}>Del</Button>
+                    <Button variant="danger" icon="trash" short_label="Del" disabled={!current || saving} onClick={remove_current}>Delete</Button>
                   </div>
                   <div className="deck_toolbar_side">
                     <IconButton icon="chevron_left" label="Move Slide Earlier" disabled={!current || index === 0 || saving} onClick={() => move_current(-1)} />

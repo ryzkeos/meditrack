@@ -15,6 +15,7 @@ export function Presenter({ items, index, on_index, on_close, category, tone }: 
   const root = useRef<HTMLDivElement>(null);
   const [playing, set_playing] = useState(false);
   const [direction, set_direction] = useState<1 | -1>(1);
+  const [full, set_full] = useState(false);
   const last = items.length - 1;
 
   const go = (next: number) => {
@@ -34,6 +35,20 @@ export function Presenter({ items, index, on_index, on_close, category, tone }: 
       trigger?.focus?.();
     };
   }, []);
+
+  useEffect(() => {
+    const sync = () => set_full(document.fullscreenElement !== null);
+    document.addEventListener('fullscreenchange', sync);
+    return () => {
+      document.removeEventListener('fullscreenchange', sync);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    };
+  }, []);
+
+  const toggle_full = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    else void root.current?.requestFullscreen().catch(() => {});
+  };
 
   useEffect(() => {
     if (!playing) return;
@@ -89,11 +104,13 @@ export function Presenter({ items, index, on_index, on_close, category, tone }: 
         <SlideStage slide={slide} slide_key={slide.key} index={index} total={items.length} category={category} tone={tone} direction={direction} large />
       </div>
       <div className="presenter_controls">
+        <span className="presenter_hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> Navigate <kbd>Esc</kbd> Exit</span>
         <IconButton icon="skip_prev" label="First Slide" disabled={index === 0} onClick={() => go(0)} />
         <IconButton icon="chevron_left" label="Previous Slide" disabled={index === 0} onClick={() => go(index - 1)} />
         <IconButton icon={playing ? 'pause' : 'play'} label={playing ? 'Pause Autoplay' : 'Start Autoplay'} aria-pressed={playing} onClick={() => set_playing((value) => !value)} />
         <IconButton icon="chevron_right" label="Next Slide" disabled={index === last} onClick={() => go(index + 1)} />
         <IconButton icon="skip_next" label="Last Slide" disabled={index === last} onClick={() => go(last)} />
+        <IconButton icon={full ? 'minimize' : 'maximize'} label={full ? 'Exit Full Screen' : 'Enter Full Screen'} aria-pressed={full} onClick={toggle_full} />
         <IconButton icon="x" label="Exit Presentation" onClick={on_close} />
       </div>
     </div>,

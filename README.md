@@ -12,11 +12,11 @@ Every account has a profile with a photo, name, email, phone, short bio and pass
 
 ## Usage
 
-1. Sign in, or create a free viewer account on the register page.
+1. Sign in, or create a free viewer account on the register page. The home page opens with a short overview of your categories, slides and access level.
 2. Pick a category on the left. The number beside it is how many slides it holds.
 3. Move through slides with the arrows, the keyboard arrow keys, or by clicking a node in the chain.
-4. Press Present Slides for a full screen show. Use the arrow keys, Home, End and Escape, or the play button for autoplay.
-5. Admins use the buttons under the chain: Edit changes the selected slide, Add inserts a new slide after it, Del removes it, and Save writes the chain to the database. Unsaved nodes are marked New or Edited, and Discard restores the saved chain.
+4. Press Present Slides for a full screen show. Use the arrow keys, Home, End and Escape, or the play button for autoplay. The full screen button fills the whole display.
+5. Admins use the buttons under the chain: Edit changes the selected slide, Add inserts a new slide after it, Delete removes it, and Save writes the chain to the database. Unsaved nodes are marked New or Edited, and Discard restores the saved chain.
 6. If another admin saved first, a banner asks you to reload the latest chain before you try again.
 
 Setup steps are in docs/INSTALLATION.md.
@@ -29,3 +29,4 @@ Published: December 2026
 ## Version History
 
 - v0.1: first release with categories, linked slide chains, admin editing, viewer mode, presenter and profiles.
+- v0.2: frontend redesign with a home overview, refreshed header, footer, slide and chain design, and a full screen presenter.
