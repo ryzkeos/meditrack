@@ -34,7 +34,7 @@ export function CategorySidebar({ state, active_id, is_admin, search, on_search,
   return (
     <aside className="sidebar" aria-label="Categories">
       <div className="sidebar_head">
-        <h2>Category</h2>
+        <h2>Categories</h2>
         {is_admin ? <Button variant="text" icon="plus" short_label="Add" onClick={on_add}>Add Category</Button> : null}
       </div>
       <TextField label="Search" type="search" plain value={text} on_change={set_text} adorn={<span className="field_icon"><Icon name="search" /></span>} autoComplete="off" />

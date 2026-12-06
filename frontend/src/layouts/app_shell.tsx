@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { Skeleton } from '@/components/common/skeleton';
+import { AppFooter } from '@/components/navigation/app_footer';
 import { AppHeader } from '@/components/navigation/app_header';
 import { use_auth } from '@/state/auth_context';
 
@@ -38,6 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main id="main" className="page" tabIndex={-1}>
         {children}
       </main>
+      <AppFooter />
     </div>
   );
 }
