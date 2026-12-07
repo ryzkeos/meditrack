@@ -75,7 +75,7 @@ export function ProfileMenu() {
   return (
     <div className="profile_menu" ref={wrapper} onKeyDown={on_key_down}>
       <button ref={trigger} type="button" className="profile_trigger" aria-haspopup="menu" aria-expanded={open} aria-controls={menu_id} aria-label={`Account menu for ${user.display_name}`} onClick={() => set_open((value) => !value)}>
-        <Avatar name={user.display_name} size="sm" />
+        <Avatar name={user.display_name} src={user.avatar_url} size="sm" />
         <span className="profile_name">{user.display_name}</span>
         <Icon name="chevron_down" className="profile_chevron" />
       </button>
